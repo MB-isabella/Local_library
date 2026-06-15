@@ -14,6 +14,23 @@ var app = express();
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'hbs');
+const hbs = require('hbs');
+
+hbs.registerHelper('eq', (a, b) => a === b);
+
+hbs.registerHelper('notEq', (a, b) => a !== b);
+
+hbs.registerHelper('statusClass', (status) => {
+  switch (status) {
+    case 'Available':
+      return 'text-success';
+    case 'Maintenance':
+      return 'text-danger';
+    default:
+      return 'text-warning';
+  }
+});
+
 
 app.use(logger('dev'));
 app.use(express.json());

@@ -2,12 +2,22 @@ const Genre = require("../models/genre");
 
 // Display list of all Genre.
 exports.genre_list = async (req, res, next) => {
-  res.send("NOT IMPLEMENTED: Genre list");
+  const allGenres = await Genre.find().sort({ name: 1 }).exec();
+
+  res.render("genre_list", {
+    title: "Genre List",
+    genre_list: allGenres,
+  });
 };
 
 // Display detail page for a specific Genre.
 exports.genre_detail = async (req, res, next) => {
-  res.send(`NOT IMPLEMENTED: Genre detail: ${req.params.id}`);
+  const genre = await Genre.findById(req.params.id).exec();
+
+  res.render("genre_details", {
+    title: "Genre Detail",
+    genre,
+  });
 };
 
 // Display Genre create form on GET.

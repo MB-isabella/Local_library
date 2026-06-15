@@ -1,0 +1,25 @@
+# dependências
+node_modules/
+
+# logs
+logs
+*.log
+npm-debug.log*
+
+# ambiente
+.env
+
+# sistema
+.DS_Store
+Thumbs.db
+
+# build (se tiver)
+dist/
+build/
+
+# editor
+.vscode/
+.idea/
+
+# cache
+.cache/
